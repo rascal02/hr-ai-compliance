@@ -1,0 +1,57 @@
+/* 配色・寸法は Ao のデザイントークン（H. G×E）に合わせる */
+:root {
+  --bg-page: #f7f8fa; --bg-panel: #ffffff; --bg-subtle: #f0f2f5;
+  --border: #dfe3e8; --border-strong: #a9b4c0;
+  --text-1: #0f2d4d; --text-2: #4a5b6e; --text-3: #8494a5;
+  --accent: #1c5cab; --accent-ink: #ffffff; --accent-weak: #e8eff8; --accent-on-weak: #14406f;
+  --good-ink: #0e7a4a; --warn-ink: #8a6212; --bad-ink: #b23a3a;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0e1620; --bg-panel: #16212c; --bg-subtle: #1e2b38;
+    --border: #2a3947; --border-strong: #5c7185;
+    --text-1: #eef3f8; --text-2: #b7c5d3; --text-3: #8496a8;
+    --accent: #4a90d9; --accent-ink: #0e1620; --accent-weak: #1a2e45; --accent-on-weak: #a9cbef;
+    --good-ink: #4fb583; --warn-ink: #d9a441; --bad-ink: #d95f5f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg-page); color: var(--text-1);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 16px; line-height: 1.8;
+}
+a { color: var(--accent); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.site-header { background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; padding-bottom: 14px; }
+.site-title { font-weight: 700; color: var(--text-1); text-decoration: none; font-size: 18px; }
+nav a { margin-left: 16px; font-size: 14px; text-decoration: none; }
+main { padding-top: 32px; padding-bottom: 48px; }
+h1 { font-size: 26px; line-height: 1.4; margin: 0 0 16px; }
+h2 { font-size: 20px; line-height: 1.5; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-strong); }
+h3 { font-size: 17px; margin: 28px 0 8px; }
+.meta, .muted { color: var(--text-3); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; background: var(--bg-panel); display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg-subtle); }
+.hero { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 32px; }
+.hero p { color: var(--text-2); }
+.button { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 10px 20px; border-radius: var(--radius); text-decoration: none; font-weight: 700; }
+.cta { background: var(--accent-weak); color: var(--accent-on-weak); border-radius: var(--radius); padding: 24px; margin-top: 48px; }
+.cta-label { font-size: 13px; margin: 0; }
+.cta-title { font-size: 18px; font-weight: 700; margin: 4px 0 8px; }
+.cta-sub { font-size: 14px; margin-bottom: 0; }
+.post-list { list-style: none; padding: 0; }
+.post-list li { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; }
+.post-list a { font-weight: 700; text-decoration: none; }
+.post-list p { margin: 4px 0 0; color: var(--text-2); font-size: 14px; }
+.site-footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: 14px; color: var(--text-2); }
+/* 診断 */
+.q { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; }
+.q p { margin: 0 0 8px; }
+.q label { margin-right: 16px; font-size: 15px; white-space: nowrap; }
+.result { background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 24px; margin-top: 24px; }
+.level { font-size: 22px; font-weight: 700; }
+.level.good { color: var(--good-ink); } .level.warn { color: var(--warn-ink); } .level.bad { color: var(--bad-ink); }

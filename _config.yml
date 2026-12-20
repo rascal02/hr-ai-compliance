@@ -1,0 +1,22 @@
+title: AI採用コンプラ・ノート
+description: スタートアップの人事のための、AI採用ツールの規制と実務チェックをまとめたノート。日本・米国・EUの動きを人事の目線で追います。
+author: stackbyg
+lang: ja
+url: "https://rascal02.github.io"
+baseurl: "/hr-ai-compliance"
+
+# 有料のチェックリスト記事（note）のURL。公開されたらここに入れる。空のあいだは「近日公開」表示になる
+note_url: ""
+
+permalink: /posts/:year/:month/:day/:title/
+timezone: Asia/Tokyo
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - ROUTINE.md
+  - README.md
+  - CLAUDE.md

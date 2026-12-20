@@ -59,8 +59,8 @@ document.getElementById("run").addEventListener("click", () => {
   r.innerHTML = `<p class="meta">${Q.length}問中 ${score}問が「はい」</p>
     <p class="level ${cls}">${label}</p><p>${msg}</p>
     ${w ? `<p>手当てが必要な段階：<strong>${w}</strong></p>` : ""}
-    <p>この12問は、35項目のチェックリストから要点を抜き出したものです。ベンダーへの確認質問テンプレートや候補者向けの文例つきの完全版は、noteで公開しています。</p>
-    ${note ? `<a class="button" href="${note}" rel="noopener">35項目の完全版を見る（500円）</a>` : `<p class="muted">完全版はnoteで近日公開予定です。</p>`}`;
+    <p>この12問は、35項目のチェックリストから要点を抜き出したものです。完全版には、ベンダーへの確認質問テンプレートと候補者向けの文例もついています。</p>
+    ${note ? `<a class="button" href="${note}" rel="noopener">35項目の完全版を見る（noteで500円）</a>` : `<p class="muted">完全版はnoteで近日公開予定です。</p>`}`;
   r.scrollIntoView({ behavior: "smooth" });
 });
 </script>

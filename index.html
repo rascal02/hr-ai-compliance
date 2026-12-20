@@ -1,0 +1,23 @@
+---
+layout: default
+title: AI採用コンプラ・ノート｜スタートアップ人事のためのAI採用規制と実務チェック
+---
+<section class="hero">
+  <h1>AI採用ツール、<br>2027年から「知らなかった」が通らなくなる</h1>
+  <p>米国コロラド州・カリフォルニア州の新しい規制が2027年に施行され、EUでも採用AIへの義務が2027年12月に本格適用されます。日本でも、AI採用代行の位置付けや個人情報の扱いの整理が進んでいます。</p>
+  <p>このノートでは、スタートアップの人事が「何を確認すればいいか」を実務の言葉でまとめています。</p>
+  <a class="button" href="{{ '/shindan/' | relative_url }}">無料のAI採用リスク診断（12問・2分）</a>
+</section>
+
+<h2 id="posts">記事一覧</h2>
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <span class="meta">{{ post.date | date: "%Y年%-m月%-d日" }}</span><br>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+{% include cta.html %}

@@ -1,0 +1,66 @@
+---
+layout: default
+title: AI採用リスク診断（12問・2分）
+description: 採用でAIツールを使っている・検討しているスタートアップ向け。12問に答えると、AI採用のリスクがどの段階に残っているかが分かります。
+permalink: /shindan/
+---
+<h1>AI採用リスク診断（12問・2分）</h1>
+<p>採用でAIツール（書類のスコアリング、AI面接、スカウト文の自動生成など）を使っている、または検討している会社向けです。分からない項目は「わからない」を選んでください。回答はこのページの中だけで集計され、どこにも送信されません。</p>
+
+<form id="shindan"></form>
+<button class="button" type="button" id="run">診断する</button>
+<div id="result" class="result" hidden></div>
+
+<script>
+const Q = [
+  { s: "導入前", t: "使っているAIツールが、合否・スコア・順位を出すものかどうか把握している" },
+  { s: "導入前", t: "ベンダーにバイアス監査（属性別の通過率の比較）の有無を確認した" },
+  { s: "導入前", t: "候補者データがベンダーのAIの学習に使われないことを契約で確認した" },
+  { s: "開示", t: "選考でAIを使うことを、候補者に事前に知らせている" },
+  { s: "開示", t: "AIによる評価を望まない候補者に、別の選考方法を用意している" },
+  { s: "開示", t: "選考結果について問い合わせ・異議を受け付ける窓口がある" },
+  { s: "運用", t: "AIのスコアだけで不合格が決まらない（必ず人が見る段階がある）" },
+  { s: "運用", t: "属性ごとの通過率を定期的に確認している" },
+  { s: "運用", t: "AIのスカウト送信・面接代行が職業紹介に当たるか、ベンダーに確認した" },
+  { s: "記録", t: "誰が・いつ・何を根拠に判断したかの記録を残している" },
+  { s: "記録", t: "選考データの保管期間を決めて、期間後に削除している" },
+  { s: "監査", t: "海外拠点・海外在住の候補者に関わる規制（EU・米国各州）を確認した" }
+];
+const form = document.getElementById("shindan");
+Q.forEach((q, i) => {
+  const d = document.createElement("div");
+  d.className = "q";
+  d.innerHTML = `<p><span class="meta">${i + 1}／${Q.length}・${q.s}</span><br>${q.t}</p>` +
+    ["はい", "いいえ", "わからない"].map((l, v) =>
+      `<label><input type="radio" name="q${i}" value="${v}"> ${l}</label>`).join("");
+  form.appendChild(d);
+});
+document.getElementById("run").addEventListener("click", () => {
+  let score = 0, answered = 0; const weak = {};
+  Q.forEach((q, i) => {
+    const c = form.querySelector(`input[name="q${i}"]:checked`);
+    if (!c) return;
+    answered++;
+    if (c.value === "0") score++;
+    else weak[q.s] = (weak[q.s] || 0) + 1;
+  });
+  const r = document.getElementById("result");
+  r.hidden = false;
+  if (answered < Q.length) {
+    r.innerHTML = `<p>未回答が${Q.length - answered}問あります。すべて答えると結果が出ます。</p>`;
+    return;
+  }
+  let cls, label, msg;
+  if (score >= 10) { cls = "good"; label = "おおむね整っています"; msg = "残っている項目を埋めれば、2027年の規制にも慌てずに済みます。"; }
+  else if (score >= 6) { cls = "warn"; label = "いくつか穴があります"; msg = "仕組みの骨格はありますが、説明を求められたときに答えられない箇所が残っています。"; }
+  else { cls = "bad"; label = "早めの点検をおすすめします"; msg = "候補者や規制当局から説明を求められたとき、根拠を示しにくい状態です。まず開示と記録から整えるのが近道です。"; }
+  const w = Object.entries(weak).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s}（${n}問）`).join("、");
+  const note = {{ site.note_url | jsonify }};
+  r.innerHTML = `<p class="meta">${Q.length}問中 ${score}問が「はい」</p>
+    <p class="level ${cls}">${label}</p><p>${msg}</p>
+    ${w ? `<p>手当てが必要な段階：<strong>${w}</strong></p>` : ""}
+    <p>この12問は、35項目のチェックリストから要点を抜き出したものです。ベンダーへの確認質問テンプレートや候補者向けの文例つきの完全版は、noteで公開しています。</p>
+    ${note ? `<a class="button" href="${note}" rel="noopener">35項目の完全版を見る（500円）</a>` : `<p class="muted">完全版はnoteで近日公開予定です。</p>`}`;
+  r.scrollIntoView({ behavior: "smooth" });
+});
+</script>

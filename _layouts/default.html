@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav>
+        <a href="{{ '/shindan/' | relative_url }}">AI採用リスク診断</a>
+        <a href="{{ '/' | relative_url }}#posts">記事一覧</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>運営: {{ site.author }}／スタートアップ人事の実務目線で、AI採用の規制と運用を整理しています。</p>
+      <p class="muted">掲載内容は公開情報にもとづく実務上の整理で、法的助言ではありません。個別の判断は弁護士・社会保険労務士にご相談ください。</p>
+    </div>
+  </footer>
+</body>
+</html>

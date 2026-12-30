@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "【2027年版】AI採用の規制カレンダー｜人事が押さえる日本・米国・EUの施行日"
+updated: 2026-12-31
 description: "コロラド州は2027年1月、カリフォルニア州のADMT規則も1月、EU AI法の採用AIは12月。2027年に動くAI採用の規制を、施行日順に人事の目線で整理しました。"
 ---
 
@@ -21,6 +22,8 @@ description: "コロラド州は2027年1月、カリフォルニア州のADMT規
 ## コロラド州：旧法が置き換わり、2027年1月に施行
 
 2024年に成立したコロラド州のAI法（SB24-205）は、施行日が何度も延期されたうえ、2026年5月に**SB26-189として置き換え**られました。新しい法律は「判断を大きく左右する（materially influence）」自動意思決定技術を対象にし、**開示義務が中心**です。旧法に比べて適用除外の範囲が広がった、と指摘されています。
+
+**更新（2026-12-31）**：Bloomberg Law（2026-12-15）は、同州の司法長官が、雇用での自動意思決定技術に関する規則の執行を**4月中旬まで待つ**と報じました。法律の施行日（2027年1月1日）が変わったかどうかは、確認できた範囲では公式の文書が見つからなかったため、同州司法長官の最新の案内を確認してください。
 
 日本企業への影響は、コロラド州に拠点がある、または同州在住の候補者を採用する場合に限られます。ただ、米国の他州が同じ型の法律を作る可能性があるため、「AIを使っていることを候補者に知らせる」運用は今のうちに整えておくと後が楽です。
 
@@ -50,6 +53,7 @@ EU AI法では、採用や人事評価に使うAIは「高リスク」に分類�
 ## 出典
 
 - Colorado General Assembly「[SB26-189 Automated Decision-Making Technology](https://leg.colorado.gov/bills/sb26-189)」
+- Bloomberg Law（2026-12-15）「[Colorado Delays Enforcement of AI Hiring Disclosure Law to April](https://news.bloomberglaw.com/daily-labor-report/colorado-delays-enforcement-of-ai-hiring-disclosure-law-to-april)」
 - Colorado Politics（2026-12-17）「[Colorado's landmark AI law to take effect Jan. 1](https://www.coloradopolitics.com/2026/12/17/years-in-the-making-colorados-landmark-ai-law-to-take-effect-jan-1/)」
 - Gibson Dunn「[EU AI Act Omnibus Agreement — Postponed High-Risk Deadlines](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/)」
 - Cooley（2026-12-10）「[California's AI Regime: What Employers Need to Know](https://www.cooley.com/news/insight/2026/2026-12-10-californias-ai-regime-what-employers-need-to-know-about-new-developments)」

@@ -5,7 +5,7 @@ lang: ja
 url: "https://rascal02.github.io"
 baseurl: "/hr-ai-compliance"
 
-note_url: ""
+note_url: "https://note.com/stackbyg_hr/n/nfb7098e1bc7e"
 
 permalink: /posts/:year/:month/:day/:title/
 timezone: Asia/Tokyo
